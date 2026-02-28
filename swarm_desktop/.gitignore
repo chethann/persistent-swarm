@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+dist/
+dist-electron/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+release/
+*.dmg
+*.app
+*.deb
+*.AppImage
+*.msi
+*.exe

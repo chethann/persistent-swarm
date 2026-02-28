@@ -1,0 +1,264 @@
+{
+  "$schema": "state_schema.json",
+  "version": 2,
+  "feature_name": "team_dashboard",
+  "created_at": "2026-02-10T10:00:00Z",
+  "last_updated_at": "2026-02-28T14:30:00Z",
+  "last_update_by": "orchestrator",
+  "state": "execution",
+  "hld_approved": true,
+  "hld_approved_at": "2026-02-18T14:00:00Z",
+  "tasks_approved": true,
+  "tasks_approved_at": "2026-02-18T16:00:00Z",
+  "valid_states": [
+    "ingestion",
+    "analysis",
+    "strategy_planning",
+    "execution",
+    "governance_qa"
+  ],
+  "valid_task_statuses": [
+    "approved",
+    "in_progress",
+    "pending",
+    "blocked",
+    "in_review"
+  ],
+  "master_plan_path": ".swarm_state/master_plan.md",
+  "plans_phases_path": ".swarm_state/plan_phases",
+  "execution_log_path": ".swarm_state/execution_log.json",
+  "revisioning": {
+    "current_revision_id": 1,
+    "baseline_revision_id": 0,
+    "next_revision_id": 2,
+    "revisions_path": ".swarm_state/revisions",
+    "revision_mode": false,
+    "last_revision_summary": "Initial planning complete. 10 tasks approved. Kanban board, activity feed, team stats, and notification preferences in scope."
+  },
+  "plans_phases_details": {
+    "INGESTION-001": {
+      "name": "prd_parsing",
+      "title": "PRD Parsing, Validation, and Structured Requirements Generation",
+      "agent": "prd_analyst",
+      "status": "approved",
+      "file": "prd_parsing_plan.md",
+      "depends_on": [],
+      "started_at": "2026-02-10T10:30:00Z",
+      "completed_at": "2026-02-10T11:15:00Z",
+      "result_log": "[prd_analyst] PRD parsed. 3 gaps identified: GAP-001 (no WebSocket contract for live updates), GAP-002 (notification preferences not in API), GAP-003 (no avatar upload endpoint). 4 flows ready. prd_requirement.md written.",
+      "outputs": {
+        "prd_requirement": ".swarm_state/prd_requirement.md"
+      },
+      "blocking_issues": []
+    },
+    "INGESTION-002": {
+      "name": "techreq_generation",
+      "title": "Figma & API Contract Cross-Validation and TechRequirement Generation",
+      "agent": "audit_expert",
+      "status": "approved",
+      "file": "techreq_generation_plan.md",
+      "depends_on": ["INGESTION-001"],
+      "started_at": "2026-02-10T11:30:00Z",
+      "completed_at": "2026-02-10T12:30:00Z",
+      "result_log": "[audit_expert] TechRequirement.md written. Figma audit: 8 screens matched, 2 missing (notification preferences, empty states). 5 total gaps (3 inherited + 2 new). Flows 1-4 cleared for planning.",
+      "outputs": {
+        "techreq_document": ".swarm_state/TechRequirement.md",
+        "ready_for_planning": true
+      },
+      "blocking_issues": []
+    },
+    "FIGMA-001": {
+      "name": "figma_frame_extraction",
+      "title": "Figma Frame Extraction & PRD Gap Analysis",
+      "agent": "figma_agent",
+      "status": "approved",
+      "file": "figma_frames.md",
+      "invoked_by": "audit_expert (INGESTION-002)",
+      "depends_on": ["INGESTION-001"],
+      "started_at": "2026-02-10T11:30:00Z",
+      "completed_at": "2026-02-10T12:00:00Z",
+      "result_log": "[figma_agent] Extracted 8 screens from Figma section 'Team Dashboard'. Descriptions written. Gap report included.",
+      "outputs": {
+        "figma_frames": ".swarm_state/figma_frames.md",
+        "screens_count": 8
+      },
+      "blocking_issues": []
+    },
+    "HLD-001": {
+      "name": "hld_design",
+      "title": "High-Level Design — Architecture, Module Map, Data Flow, Navigation",
+      "agent": "architect",
+      "status": "approved",
+      "file": "master_plan.md",
+      "depends_on": ["INGESTION-001", "INGESTION-002", "FIGMA-001"],
+      "started_at": "2026-02-18T10:00:00Z",
+      "completed_at": "2026-02-18T14:00:00Z",
+      "result_log": "HLD approved. 3 feature modules (dashboard-core, dashboard-ui, dashboard-data). 4 flows mapped. WebSocket strategy defined for live Kanban updates.",
+      "blocking_issues": []
+    },
+    "PHASE2-001": {
+      "name": "task_breakdown",
+      "title": "Task Breakdown & Distribution (HLD → 10 Subtasks)",
+      "agent": "architect",
+      "status": "approved",
+      "file": "master_plan.md",
+      "depends_on": ["HLD-001"],
+      "started_at": "2026-02-18T14:30:00Z",
+      "completed_at": "2026-02-18T16:00:00Z",
+      "result_log": "HLD decomposed into 10 tasks (TASK-001 to TASK-010). 4 parallel groups. Tasks cover data layer, repositories, UI screens, and platform wiring.",
+      "outputs": {
+        "total_tasks": 10,
+        "parallel_groups": 4,
+        "estimated_effort_hours": 32
+      },
+      "blocking_issues": []
+    },
+    "TASK-001": {
+      "name": "project_scaffold",
+      "title": "Scaffold dashboard feature modules + build config",
+      "status": "approved",
+      "file": "task1_plan.md",
+      "depends_on": [],
+      "started_at": "2026-02-20T09:00:00Z",
+      "completed_at": "2026-02-20T10:30:00Z",
+      "result_log": "[impl_orchestrator] 3 modules scaffolded: dashboard-core, dashboard-ui, dashboard-data. Build config verified.",
+      "outputs": {
+        "lld_document": ".swarm_state/plan_phases/task1_lld.md"
+      },
+      "blocking_issues": [],
+      "impact_status": "not_assessed",
+      "reopened_reason": null,
+      "derived_from_task": "PHASE2-001"
+    },
+    "TASK-002": {
+      "name": "data_models_dtos",
+      "title": "Define domain models + network DTOs for all flows",
+      "status": "approved",
+      "file": "task2_plan.md",
+      "depends_on": ["TASK-001"],
+      "started_at": "2026-02-20T11:00:00Z",
+      "completed_at": "2026-02-20T13:00:00Z",
+      "result_log": "[domain] Models defined: BoardColumn, TaskCard, ActivityEvent, TeamMember, NotificationPreference. DTOs with serialization. Mappers written.",
+      "blocking_issues": [],
+      "impact_status": "not_assessed",
+      "reopened_reason": null,
+      "derived_from_task": "PHASE2-001"
+    },
+    "TASK-003": {
+      "name": "local_storage_setup",
+      "title": "SQLite database + local cache for offline board state",
+      "status": "approved",
+      "file": "task3_plan.md",
+      "depends_on": ["TASK-001"],
+      "started_at": "2026-02-20T11:00:00Z",
+      "completed_at": "2026-02-20T14:00:00Z",
+      "result_log": "[domain] Database schema: task_cards, board_columns, activity_events tables. DAOs implemented. Migration configured.",
+      "blocking_issues": [],
+      "impact_status": "not_assessed",
+      "reopened_reason": null,
+      "derived_from_task": "PHASE2-001"
+    },
+    "TASK-004": {
+      "name": "board_repository",
+      "title": "IBoardRepository + BoardRepository (Kanban board data)",
+      "status": "approved",
+      "file": "task4_plan.md",
+      "depends_on": ["TASK-002", "TASK-003"],
+      "started_at": "2026-02-21T09:00:00Z",
+      "completed_at": "2026-02-21T12:00:00Z",
+      "result_log": "[domain] Repository: REST API + local cache sync + WebSocket listener for live column updates. Optimistic card move with rollback.",
+      "blocking_issues": [],
+      "impact_status": "not_assessed",
+      "reopened_reason": null,
+      "derived_from_task": "PHASE2-001"
+    },
+    "TASK-005": {
+      "name": "activity_repository",
+      "title": "IActivityRepository + ActivityRepository (activity feed + team stats)",
+      "status": "in_progress",
+      "file": "task5_plan.md",
+      "depends_on": ["TASK-002"],
+      "started_at": "2026-02-25T09:00:00Z",
+      "completed_at": null,
+      "result_log": null,
+      "blocking_issues": [],
+      "impact_status": "not_assessed",
+      "reopened_reason": null,
+      "derived_from_task": "PHASE2-001"
+    },
+    "TASK-006": {
+      "name": "di_module_setup",
+      "title": "Dependency injection module wiring for all repositories and services",
+      "status": "pending",
+      "file": "task6_plan.md",
+      "depends_on": ["TASK-004", "TASK-005"],
+      "started_at": null,
+      "completed_at": null,
+      "result_log": null,
+      "blocking_issues": [],
+      "impact_status": "not_assessed",
+      "reopened_reason": null,
+      "derived_from_task": "PHASE2-001"
+    },
+    "TASK-007": {
+      "name": "kanban_board_screen",
+      "title": "KanbanBoardViewModel + KanbanBoardScreen with drag-and-drop",
+      "status": "pending",
+      "file": "task7_plan.md",
+      "depends_on": ["TASK-004", "TASK-006"],
+      "started_at": null,
+      "completed_at": null,
+      "result_log": null,
+      "blocking_issues": [],
+      "impact_status": "not_assessed",
+      "reopened_reason": null,
+      "derived_from_task": "PHASE2-001"
+    },
+    "TASK-008": {
+      "name": "activity_feed_screen",
+      "title": "ActivityFeedViewModel + ActivityFeedScreen + TeamStatsCard",
+      "status": "pending",
+      "file": "task8_plan.md",
+      "depends_on": ["TASK-005", "TASK-006"],
+      "started_at": null,
+      "completed_at": null,
+      "result_log": null,
+      "blocking_issues": [],
+      "impact_status": "not_assessed",
+      "reopened_reason": null,
+      "derived_from_task": "PHASE2-001"
+    },
+    "TASK-009": {
+      "name": "settings_screen",
+      "title": "NotificationSettingsViewModel + SettingsScreen",
+      "status": "pending",
+      "file": "task9_plan.md",
+      "depends_on": ["TASK-006"],
+      "started_at": null,
+      "completed_at": null,
+      "result_log": null,
+      "blocking_issues": [],
+      "impact_status": "not_assessed",
+      "reopened_reason": null,
+      "derived_from_task": "PHASE2-001"
+    },
+    "TASK-010": {
+      "name": "navigation_shell",
+      "title": "DashboardShellScreen + navigation graph + tab bar + deep links",
+      "status": "pending",
+      "file": "task10_plan.md",
+      "depends_on": ["TASK-007", "TASK-008", "TASK-009"],
+      "started_at": null,
+      "completed_at": null,
+      "result_log": null,
+      "blocking_issues": [],
+      "impact_status": "not_assessed",
+      "reopened_reason": null,
+      "derived_from_task": "PHASE2-001"
+    }
+  },
+  "resume_task_id": "TASK-005",
+  "_hashes": {
+    "master_plan.md": ""
+  }
+}

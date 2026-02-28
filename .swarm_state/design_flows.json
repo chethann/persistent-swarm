@@ -1,0 +1,142 @@
+{
+  "$schema": "design_flows_schema.json",
+  "feature_name": "team_dashboard",
+  "figma_file_url": "<figma-url>?node-id=3201-10000&m=dev",
+  "source": "MCP Figma (mcp_figma_get_metadata + mcp_figma_get_screenshot)",
+  "last_updated": "2026-02-10",
+  "flows": [
+    {
+      "id": "flow-kanban-board",
+      "name": "Kanban Board",
+      "description": "Main task board with drag-and-drop columns and real-time updates.",
+      "screens": [
+        {
+          "id": "KanbanBoard",
+          "node_id": "3201:10001",
+          "label": "Kanban Board",
+          "description": "Four-column board with task cards",
+          "type": "primary"
+        },
+        {
+          "id": "KanbanBoardFiltered",
+          "node_id": "3201:10002",
+          "label": "Kanban Board (Filtered)",
+          "description": "Board filtered by assignee",
+          "type": "state-variant"
+        },
+        {
+          "id": "TaskCardDetail",
+          "node_id": "3201:10003",
+          "label": "Task Card Detail",
+          "description": "Bottom sheet with full task details",
+          "type": "overlay"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "KanbanBoard",
+          "to": "KanbanBoardFiltered",
+          "trigger": "Tap assignee filter chip",
+          "type": "filter"
+        },
+        {
+          "from": "KanbanBoard",
+          "to": "TaskCardDetail",
+          "trigger": "Tap task card",
+          "type": "overlay"
+        },
+        {
+          "from": "KanbanBoard",
+          "to": "ActivityFeed",
+          "trigger": "Tap 'Activity' bottom tab",
+          "type": "navigate"
+        },
+        {
+          "from": "KanbanBoard",
+          "to": "SettingsScreen",
+          "trigger": "Tap 'Settings' bottom tab",
+          "type": "navigate"
+        }
+      ]
+    },
+    {
+      "id": "flow-activity-feed",
+      "name": "Activity Feed",
+      "description": "Chronological team activity timeline with pagination.",
+      "screens": [
+        {
+          "id": "ActivityFeed",
+          "node_id": "3201:10004",
+          "label": "Activity Feed",
+          "description": "Scrollable timeline of team actions",
+          "type": "primary"
+        },
+        {
+          "id": "ActivityFeedEmpty",
+          "node_id": "3201:10005",
+          "label": "Activity Feed (Empty)",
+          "description": "Empty state with illustration",
+          "type": "state-variant"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "ActivityFeed",
+          "to": "TaskCardDetail",
+          "trigger": "Tap activity item chevron",
+          "type": "navigate"
+        },
+        {
+          "from": "ActivityFeed",
+          "to": "KanbanBoard",
+          "trigger": "Tap 'Board' bottom tab",
+          "type": "navigate"
+        }
+      ]
+    },
+    {
+      "id": "flow-team-stats",
+      "name": "Team Stats",
+      "description": "Aggregated per-member performance metrics with period selection.",
+      "screens": [
+        {
+          "id": "TeamStats",
+          "node_id": "3201:10006",
+          "label": "Team Stats",
+          "description": "Member stat cards with sparklines",
+          "type": "primary"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "TeamStats",
+          "to": "KanbanBoard",
+          "trigger": "Tap 'Board' bottom tab",
+          "type": "navigate"
+        }
+      ]
+    },
+    {
+      "id": "flow-notification-settings",
+      "name": "Notification Settings",
+      "description": "User notification preference toggles with server sync.",
+      "screens": [
+        {
+          "id": "SettingsScreen",
+          "node_id": "3201:10007",
+          "label": "Notification Settings",
+          "description": "Toggle rows for notification categories",
+          "type": "primary"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "SettingsScreen",
+          "to": "KanbanBoard",
+          "trigger": "Tap 'Board' bottom tab",
+          "type": "navigate"
+        }
+      ]
+    }
+  ]
+}

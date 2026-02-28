@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base styles ── */
+:root {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #0f1117;
+  color: #e2e8f0;
+}
+
+/* ── Scrollbar styling ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2f3e;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b4254;
+}
+
+/* ── React Flow overrides ── */
+.react-flow__background {
+  background: #0f1117 !important;
+}
+
+.react-flow__minimap {
+  background: #161922 !important;
+  border: 1px solid #2a2f3e !important;
+  border-radius: 8px !important;
+}
+
+.react-flow__controls {
+  background: #161922 !important;
+  border: 1px solid #2a2f3e !important;
+  border-radius: 8px !important;
+}
+
+.react-flow__controls-button {
+  background: #161922 !important;
+  border-bottom: 1px solid #2a2f3e !important;
+  fill: #94a3b8 !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #1c2030 !important;
+  fill: #e2e8f0 !important;
+}
+
+.react-flow__edge-path {
+  stroke: #3b4254 !important;
+  stroke-width: 2 !important;
+}
+
+/* ── Pulsing animation for in-progress nodes ── */
+@keyframes node-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(59, 130, 246, 0.7);
+  }
+}
+
+.node-in-progress {
+  animation: node-pulse 2.5s ease-in-out infinite;
+}
+
+/* ── Glow animation for in-review nodes ── */
+@keyframes node-review-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 8px rgba(234, 179, 8, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(234, 179, 8, 0.6);
+  }
+}
+
+.node-in-review {
+  animation: node-review-pulse 3s ease-in-out infinite;
+}
